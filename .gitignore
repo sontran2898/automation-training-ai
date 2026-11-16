@@ -1,0 +1,16 @@
+node_modules/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+.auth/
+
+# Company VizERP framework material kept only on the local machine for reference
+_vizerp-src/
+*.blueprint
+batches/
+docs/
+plan/
+scripts/
+test-cases/CMN/
