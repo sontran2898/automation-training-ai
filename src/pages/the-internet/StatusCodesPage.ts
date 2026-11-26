@@ -1,29 +1,34 @@
-import type { Locator, Page } from '@playwright/test';
-import { baseUrl } from '@data/the-internet/siteData';
+import { BasePage } from "@pages/base/BasePage";
+import { Locator, Page } from "@playwright/test";
 
-export class StatusCodesPage {
-  private readonly hereLink: Locator;
-  private readonly message: Locator;
+export class StatusCodesPage extends BasePage {
+  private readonly pageLocators = {
+    hereHyperLink: (page: Page) =>
+      page.getByRole("link", { name: "here", exact: true }),
+    statusCodeHyperLink: (page: Page, code: string) =>
+      page.getByRole("link", { name: code, exact: true }),
+    messageLabel: ".example p",
+  };
 
-  constructor(private readonly page: Page) {
-    this.hereLink = page.getByRole('link', { name: 'here', exact: true });
-    this.message = page.locator('.example p');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto(`${baseUrl}/status_codes`);
-    await this.page.getByRole('link', { name: '200', exact: true }).waitFor({ state: 'visible' });
+    await this.navigateTo("/status_codes");
+    await this.expectVisible(
+      this.element("statusCodeHyperLink")("200"),
+      "[open] 200 link",
+    );
   }
 
   async openStatusCode(code: string): Promise<void> {
-    await this.page.getByRole('link', { name: code, exact: true }).click();
+    await this.clickWithLog(this.element("statusCodeHyperLink")(code));
   }
 
   async goBackToStatusCodes(): Promise<void> {
-    await this.hereLink.click();
+    await this.clickWithLog(this.element("hereHyperLink"));
   }
 
   getStatusMessage(): Locator {
-    return this.message.first();
+    return this.element("messageLabel").first();
   }
 }

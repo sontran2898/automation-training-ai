@@ -1,23 +1,28 @@
-import type { Locator, Page } from '@playwright/test';
-import { baseUrl } from '@data/the-internet/siteData';
+import { BasePage } from "@pages/base/BasePage";
+import { Locator } from "@playwright/test";
 
-export class CheckboxesPage {
-  private readonly checkboxes: Locator;
+export class CheckboxesPage extends BasePage {
+  private readonly pageLocators = {
+    checkboxList: '#checkboxes input[type="checkbox"]',
+  };
 
-  constructor(private readonly page: Page) {
-    this.checkboxes = page.locator('#checkboxes input[type="checkbox"]');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto(`${baseUrl}/checkboxes`);
-    await this.checkboxes.first().waitFor({ state: 'visible' });
+    await this.navigateTo("/checkboxes");
+    await this.expectVisible(
+      this.element("checkboxList").first(),
+      "[open] first checkbox",
+    );
   }
 
   getCheckbox(position: number): Locator {
-    return this.checkboxes.nth(position - 1);
+    return this.element("checkboxList").nth(position - 1);
   }
 
   async checkCheckbox(position: number): Promise<void> {
-    await this.getCheckbox(position).check();
+    const checkbox = this.getCheckbox(position);
+    await this.logClick(checkbox);
+    await checkbox.check();
   }
 }
