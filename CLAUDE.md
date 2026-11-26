@@ -1,7 +1,7 @@
 # Automation Training (AI) — Project Overrides
 
-> **READ THIS FIRST. The rules below were copied from the company's VizERP framework (QC-AI-Blueprints).
-> Where this section disagrees with them, THIS SECTION WINS.**
+> **READ THIS FIRST. The rules below come from the company framework (QC-AI-Blueprints and the vizplatform
+> automation-framework template). Where this section disagrees with them, THIS SECTION WINS.**
 
 ## Purpose of this project
 
@@ -11,17 +11,21 @@ workflow. The result will be compared with the hand-written version. Be honest a
 
 - Test cases: `test-cases/the-internet/TC_TI-F01.md` (TC01–TC14), `test-cases/todomvc/TC_TODO-F01.md` (TC15–TC22)
 - Target sites are public demo pages (the-internet.herokuapp.com, todomvc.com, a JS Bin page), not VizERP
-- Browser: **Google Chrome** (`channel: 'chrome'` in `playwright.config.ts`). Run with `--project=chrome`
+- Browser: **Google Chrome** (`channel: 'chrome'`). Playwright projects: `the-internet` and `todomvc`.
+  Run with `pnpm test`, `pnpm test:the-internet` or `pnpm test:todomvc`
 
 ## Differences from the VizERP framework (apply these instead of the VizERP details)
 
-- **No private package.** `@vizplatform/automation-lib` is NOT available. Do not import it, do not extend
-  `CommonPage`/`BasePage`/`BaseTable` from it. Write plain Playwright page objects (`@playwright/test`
-  `Page`/`Locator`), still following POM, the fixture pattern and "no `expect` in page classes".
-- **No login, no modules, no `EnvManager`, no `storageState`.** Pages are public and open without authentication.
-- **Layout:** put code under `src/pages/<site>/`, `src/fixtures/<site>/`, `src/data/<site>/`, specs under
-  `src/tests/<site>/<feature>/ui/*.spec.ts` (the config only runs `**/ui/**/*.spec.ts`). `src/` starts empty;
-  the old VizERP code was moved to `_vizerp-src/` for reference only — do not import from it or edit it.
+- **Framework structure is in place.** Page objects extend `BasePage` (`@pages/base/BasePage`, built on
+  `@vizplatform/automation-lib`) and use `createLocatorGetter`. Specs import `test` and `expect` only from the
+  site's `ui/gatekeeper.fixture`. Follow the existing pages as the pattern.
+- **No login, no modules, no `storageState`.** The sites are public, so the gatekeeper builds on the plain
+  `page` and there is no auth fixture. `EnvManager` exists but is not used yet.
+- **Layout:** `src/pages/<site>/*Page.ts`, `src/fixtures/<site>/ui/{app,gatekeeper}.fixture.ts`,
+  `src/data/<site>/<page>.ts`, specs in `src/tests/<site>/<feature>/ui/P<n>-<suite>.spec.ts`.
+  The old VizERP code is in `_vizerp-src/` (local only) for reference — do not import from it or edit it.
+- **Test data lives in `src/data`**, not inside specs. The TodoMVC footer reads `N items left!` (the app adds the
+  exclamation mark), so footer checks use "contains".
 - **No Product Hub, no Jira.** `log_defect`, `record_run`, `record_evidence` and the Jira board do not apply.
   When a test fails because of the application, **report it in chat** (test id, expected, actual, error line)
   and stop — do not file anything anywhere.
@@ -29,7 +33,7 @@ workflow. The result will be compared with the hand-written version. Be honest a
   a blocked page, wrong data, an element that does not exist), report the mismatch. A red result that the
   application caused is a valid result for this exercise.
 - Test-case wording and report text: English. Replies to the user: Vietnamese is fine.
-- `npm run typecheck` must be green before reporting. Never read `.env`.
+- `pnpm typecheck` must be green before reporting. Never read `.env`.
 - Upload data for TC07 is `download/bb.txt` (already in the repo). Downloaded files go to `download/` too.
 
 # CLAUDE AI - GLOBAL AUTOMATION AGENT RULES
