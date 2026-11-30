@@ -1,31 +1,29 @@
-import type { Locator, Page } from '@playwright/test';
-import { baseUrl } from '@data/the-internet/siteData';
+import { BasePage } from "@pages/base/BasePage";
+import { Locator, Page } from "@playwright/test";
 
-export class FileUploadPage {
-  private readonly fileInput: Locator;
-  private readonly uploadButton: Locator;
-  private readonly uploadedFiles: Locator;
+export class FileUploadPage extends BasePage {
+  private readonly pageLocators = {
+    chooseFileUpload: "#file-upload",
+    uploadBtn: (page: Page) => page.getByRole("button", { name: "Upload" }),
+    uploadedFilesLabel: "#uploaded-files",
+  };
 
-  constructor(private readonly page: Page) {
-    this.fileInput = page.locator('#file-upload');
-    this.uploadButton = page.getByRole('button', { name: 'Upload' });
-    this.uploadedFiles = page.locator('#uploaded-files');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto(`${baseUrl}/upload`);
-    await this.uploadButton.waitFor({ state: 'visible' });
+    await this.navigateTo("/upload");
+    await this.expectVisible(this.element("uploadBtn"), "[open] Upload button");
   }
 
   async attachFile(filePath: string): Promise<void> {
-    await this.fileInput.setInputFiles(filePath);
+    await this.uploadFile(this.element("chooseFileUpload"), filePath);
   }
 
   async clickUpload(): Promise<void> {
-    await this.uploadButton.click();
+    await this.clickWithLog(this.element("uploadBtn"));
   }
 
   getUploadedFiles(): Locator {
-    return this.uploadedFiles;
+    return this.element("uploadedFilesLabel");
   }
 }

@@ -1,30 +1,30 @@
-import type { Locator, Page } from '@playwright/test';
+import { BasePage } from "@pages/base/BasePage";
+import { Locator, Page } from "@playwright/test";
 
-export class LoginPage {
-  private readonly usernameInput: Locator;
-  private readonly passwordInput: Locator;
-  private readonly loginButton: Locator;
-  private readonly flashMessage: Locator;
+export class LoginPage extends BasePage {
+  private readonly pageLocators = {
+    usernameTextbox: (page: Page) => page.getByLabel("Username"),
+    passwordTextbox: (page: Page) => page.getByLabel("Password"),
+    loginBtn: (page: Page) => page.getByRole("button", { name: "Login" }),
+    flashMessageLabel: "#flash",
+  };
 
-  constructor(private readonly page: Page) {
-    this.usernameInput = page.getByLabel('Username');
-    this.passwordInput = page.getByLabel('Password');
-    this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.flashMessage = page.locator('#flash');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto('https://the-internet.herokuapp.com/login');
-    await this.loginButton.waitFor({ state: 'visible' });
+    await this.navigateTo("/login");
+    await this.expectVisible(this.element("loginBtn"), "[open] Login button");
   }
 
   async login(username: string, password: string): Promise<void> {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await this.fillWithLog(this.element("usernameTextbox"), username);
+    await this.fillWithLog(this.element("passwordTextbox"), password, {
+      isSensitive: true,
+    });
+    await this.clickWithLog(this.element("loginBtn"));
   }
 
   getFlashMessage(): Locator {
-    return this.flashMessage;
+    return this.element("flashMessageLabel");
   }
 }

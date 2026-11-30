@@ -1,23 +1,26 @@
-import type { Locator, Page } from '@playwright/test';
-import { baseUrl } from '@data/the-internet/siteData';
+import { BasePage } from "@pages/base/BasePage";
+import { Locator } from "@playwright/test";
 
-export class DropdownPage {
-  private readonly dropdown: Locator;
+export class DropdownPage extends BasePage {
+  private readonly pageLocators = {
+    optionsDropdown: "#dropdown",
+  };
 
-  constructor(private readonly page: Page) {
-    this.dropdown = page.locator('#dropdown');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto(`${baseUrl}/dropdown`);
-    await this.dropdown.waitFor({ state: 'visible' });
+    await this.navigateTo("/dropdown");
+    await this.expectVisible(
+      this.element("optionsDropdown"),
+      "[open] options dropdown",
+    );
   }
 
   async selectOption(label: string): Promise<void> {
-    await this.dropdown.selectOption({ label });
+    await this.element("optionsDropdown").selectOption({ label });
   }
 
   getSelectedOption(): Locator {
-    return this.dropdown.locator('option:checked');
+    return this.element("optionsDropdown").locator("option:checked");
   }
 }

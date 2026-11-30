@@ -1,20 +1,37 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "commonjs",
-    "strict": true,
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM"],
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "strict": true,
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@pages/*": ["./src/pages/*"],
-      "@fixtures/*": ["./src/fixtures/*"],
-      "@data/*": ["./src/data/*"],
+      // Fixtures - per site
+      "@fixtures/the-internet/*": ["./src/fixtures/the-internet/*"],
+      "@fixtures/todomvc/*": ["./src/fixtures/todomvc/*"],
+
+      // Pages - base + per site
+      "@pages/base/*": ["./src/pages/base/*"],
+      "@pages/the-internet/*": ["./src/pages/the-internet/*"],
+      "@pages/todomvc/*": ["./src/pages/todomvc/*"],
+
+      // Helpers
+      "@helpers/common/*": ["./src/helpers/common/*"],
+      "@helpers/the-internet/*": ["./src/helpers/the-internet/*"],
+
+      // Utils
       "@utils/*": ["./src/utils/*"],
-      "@models/*": ["./src/types/*"]
+
+      // Data - per site
+      "@data/the-internet/*": ["./src/data/the-internet/*"],
+      "@data/todomvc/*": ["./src/data/todomvc/*"]
     }
   },
-  "include": ["src/**/*.ts", "playwright.config.ts"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "_vizerp-src"]
 }

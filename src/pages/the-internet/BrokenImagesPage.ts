@@ -1,19 +1,20 @@
-import type { Locator, Page } from '@playwright/test';
-import { baseUrl } from '@data/the-internet/siteData';
+import { BasePage } from "@pages/base/BasePage";
 
-export class BrokenImagesPage {
-  private readonly images: Locator;
+export class BrokenImagesPage extends BasePage {
+  private readonly pageLocators = {
+    exampleImg: ".example img",
+  };
 
-  constructor(private readonly page: Page) {
-    this.images = page.locator('.example img');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto(`${baseUrl}/broken_images`);
-    await this.images.first().waitFor({ state: 'attached' });
+    await this.navigateTo("/broken_images");
+    await this.element("exampleImg").first().waitFor({ state: "attached" });
   }
 
   async getImageSources(): Promise<string[]> {
-    return this.images.evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src') ?? ''));
+    return this.element("exampleImg").evaluateAll((images) =>
+      images.map((image) => image.getAttribute("src") ?? ""),
+    );
   }
 }

@@ -1,25 +1,25 @@
-import type { Locator, Page } from '@playwright/test';
-import { baseUrl } from '@data/the-internet/siteData';
+import { BasePage } from "@pages/base/BasePage";
+import { Locator } from "@playwright/test";
 
-export class DragAndDropPage {
-  private readonly columnA: Locator;
-  private readonly columnB: Locator;
+export class DragAndDropPage extends BasePage {
+  private readonly pageLocators = {
+    columnALabel: "#column-a",
+    columnBLabel: "#column-b",
+  };
 
-  constructor(private readonly page: Page) {
-    this.columnA = page.locator('#column-a');
-    this.columnB = page.locator('#column-b');
-  }
+  public element = this.createLocatorGetter(this.pageLocators);
 
   async open(): Promise<void> {
-    await this.page.goto(`${baseUrl}/drag_and_drop`);
-    await this.columnA.waitFor({ state: 'visible' });
+    await this.navigateTo("/drag_and_drop");
+    await this.expectVisible(this.element("columnALabel"), "[open] column A");
   }
 
   async dragColumnAOntoColumnB(): Promise<void> {
-    await this.columnA.dragTo(this.columnB);
+    await this.logClick(this.element("columnALabel"));
+    await this.element("columnALabel").dragTo(this.element("columnBLabel"));
   }
 
   getColumnA(): Locator {
-    return this.columnA;
+    return this.element("columnALabel");
   }
 }
