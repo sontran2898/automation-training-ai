@@ -10,6 +10,8 @@ test-results/
 playwright-report/
 download/*
 !download/bb.txt
+screenshots/
+test-results-intentional-failure/
 
 # Company VizERP framework material kept only on the local machine for reference
 _vizerp-src/

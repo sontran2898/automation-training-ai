@@ -7,8 +7,10 @@ import { DropdownPage } from "@pages/the-internet/DropdownPage";
 import { FileDownloadPage } from "@pages/the-internet/FileDownloadPage";
 import { FileUploadPage } from "@pages/the-internet/FileUploadPage";
 import { HorizontalSliderPage } from "@pages/the-internet/HorizontalSliderPage";
+import { JavaScriptAlertsPage } from "@pages/the-internet/JavaScriptAlertsPage";
 import { LoginPage } from "@pages/the-internet/LoginPage";
 import { MultiSelectPage } from "@pages/the-internet/MultiSelectPage";
+import { NestedFramesPage } from "@pages/the-internet/NestedFramesPage";
 import { StatusCodesPage } from "@pages/the-internet/StatusCodesPage";
 import { TablesPage } from "@pages/the-internet/TablesPage";
 
@@ -25,6 +27,8 @@ export type AppFixtures = {
   horizontalSliderPage: HorizontalSliderPage;
   contextMenuPage: ContextMenuPage;
   brokenImagesPage: BrokenImagesPage;
+  nestedFramesPage: NestedFramesPage;
+  javascriptAlertsPage: JavaScriptAlertsPage;
 };
 
 type AppDeps = PlaywrightTestArgs;
@@ -66,5 +70,11 @@ export const appFixtures = {
   },
   brokenImagesPage: async ({ page }: AppDeps, use: (r: BrokenImagesPage) => Promise<void>) => {
     await use(new BrokenImagesPage(page));
+  },
+  nestedFramesPage: async ({ page }: AppDeps, use: (r: NestedFramesPage) => Promise<void>) => {
+    await use(new NestedFramesPage(page));
+  },
+  javascriptAlertsPage: async ({ page }: AppDeps, use: (r: JavaScriptAlertsPage) => Promise<void>) => {
+    await use(new JavaScriptAlertsPage(page));
   },
 };

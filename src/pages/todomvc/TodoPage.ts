@@ -24,6 +24,7 @@ export class TodoPage extends BasePage {
     filterNav: (page: Page) => page.getByTestId("footer-navigation"),
     clearCompletedBtn: (page: Page) =>
       page.getByRole("button", { name: "Clear completed" }),
+    headingLabel: (page: Page) => page.getByRole("heading", { level: 1 }),
   };
 
   public element = this.createLocatorGetter(this.pageLocators);
@@ -101,5 +102,17 @@ export class TodoPage extends BasePage {
 
   getItemsLeft(): Locator {
     return this.element("itemsLeftLabel");
+  }
+
+  getHeading(): Locator {
+    return this.element("headingLabel");
+  }
+
+  async takeFullPageScreenshot(filePath: string): Promise<void> {
+    await this.page.screenshot({ path: filePath, fullPage: true });
+  }
+
+  async takeHeadingScreenshot(filePath: string): Promise<void> {
+    await this.element("headingLabel").screenshot({ path: filePath });
   }
 }

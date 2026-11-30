@@ -21,6 +21,7 @@
       "@pages/todomvc/*": ["./src/pages/todomvc/*"],
 
       // Helpers
+      "@helpers/common/*": ["./src/helpers/common/*"],
       "@helpers/the-internet/*": ["./src/helpers/the-internet/*"],
 
       // Utils
